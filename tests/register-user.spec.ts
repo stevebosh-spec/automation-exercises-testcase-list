@@ -4,7 +4,17 @@ test('Register User Test', async ({ page }) => {
   //launch browser and navigate to -
   await page.goto('https://automationexercise.com/');
   // Click on 'Consent' button of pop up -
-  await page.getByRole('button', { name: 'Consent' }).click()
+  const consentButton = page.getByRole('button', { name: 'Consent' });
+  let consentVisible = false;
+  try {
+    await consentButton.waitFor({ state: 'visible', timeout: 3000 });
+    consentVisible = true;
+  } catch {
+    // The consent popup is optional and may not be shown.
+  }
+  if (consentVisible) {
+    await consentButton.click();
+  }
   // Expect home page to be visible
   await expect(page).toHaveURL('https://automationexercise.com/')
   // Click on Sign up button -
