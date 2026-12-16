@@ -19,7 +19,7 @@ test('Register User Test', async ({ page }) => {
   // Sign up button -
   await page.getByRole('button', { name: 'Signup' }).click()
   // Verify that 'ENTER ACCOUNT INFORMATION' is visible
-  await page.getByText('Enter Account Information')
+  await expect(page.getByText('Enter Account Information')).toBeVisible()
   // Fill in details - Title, PW, DOB
   await page.getByRole('radio', { name: 'Mr.' }).click()
   await page.getByRole('textbox', { name: 'Password *' }).pressSequentially('Boshers@b123TY', {delay:125});
@@ -53,16 +53,16 @@ await expect(page.getByText('Account Deleted!')).toBeVisible()
 await page.getByRole('link', { name: 'Continue' }).click()
 });
 
-test('Error message when clicking signup button with no details', async ({ page }) => {
+//test('Error message when clicking signup button with no details', async ({ page }) => {
 
-})
+///})
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+//test('get started link', async ({ page }) => {
+//  await page.goto('https://playwright.dev/');
 
   // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+//  await page.getByRole('link', { name: 'Get started' }).click();
 
   // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
-});
+//  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+//});
