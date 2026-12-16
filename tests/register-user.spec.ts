@@ -3,10 +3,17 @@ import { test, expect } from '@playwright/test';
 test('Register User Test', async ({ page }) => {
   //launch browser and navigate to -
   await page.goto('https://automationexercise.com/');
-  
+
+  const consentButton = page.getByRole('button', {name: 'Consent'});
+      if (await consentButton.isVisible()) {
+        await consentButton.click();
+        console.log('Consent button clicked');
+    } else {
+        console.log('Consent button not displayed');
+    }
   // Click on 'Consent' button of pop up -
   // await page.getByRole('button', { name: 'Consent' }).click()
-  
+
   // Expect home page to be visible
   await expect(page).toHaveURL('https://automationexercise.com/')
   // Click on Sign up button -
