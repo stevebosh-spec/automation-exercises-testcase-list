@@ -3,8 +3,10 @@ import { test, expect } from '@playwright/test';
 test('Register User Test', async ({ page }) => {
   //launch browser and navigate to -
   await page.goto('https://automationexercise.com/');
+  
   // Click on 'Consent' button of pop up -
-  await page.getByRole('button', { name: 'Consent' }).click()
+  // await page.getByRole('button', { name: 'Consent' }).click()
+  
   // Expect home page to be visible
   await expect(page).toHaveURL('https://automationexercise.com/')
   // Click on Sign up button -
