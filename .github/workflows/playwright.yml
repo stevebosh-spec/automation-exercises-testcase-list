@@ -1,5 +1,8 @@
 name: Playwright Tests
 on:
+  schedule:
+    - cron: '0 4 * * *' # Run at 4:00 AM UTC every day
+  workflow_dispatch: # also allow manual runs
   push:
     branches: [ main, master ]
   pull_request:
