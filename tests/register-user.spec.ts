@@ -114,7 +114,7 @@ test('Register with existing email', async ({ page }) => {
 
 test('All products details page', {tag: ['@visual']}, async ({ page }) => {
   
-  // Click on Products button -
+  // Click on Products button
   await page.getByRole('link', { name: ' Products' }).click()
   // Verify user is navigated to 'All Products' page -
   await expect(page).toHaveURL("https://automationexercise.com/products")
